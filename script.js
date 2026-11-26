@@ -1,35 +1,48 @@
 // Password character pool classes
-let uppercase = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z'];
-let lowercase = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z'];
-let numbers = ['0','1','2','3','4','5','6','7','8','9'];
-let symbols = ['!', '@','#','$','%','^','&','*','(',')','-','=','+'];
+const uppercase = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z'];
+const lowercase = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z'];
+const numbers = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
+const symbols = ['!', '@', '#', '$', '%', '^', '&', '*', '(', ')', '-', '=', '+'];
 // DOM elements
-let passwordField = document.getElementById('password');
-let uppercaseBox = document.getElementById('uppercase');
-let lowercaseBox = document.getElementById('lowercase');
-let numbersBox = document.getElementById('numbers');
-let symbolsBox = document.getElementById('symbols');
-let lengthField = document.getElementById('length');
-let strengthField = document.getElementById('strength');
+const passwordField = document.getElementById('password');
+const uppercaseBox = document.getElementById('uppercase');
+const lowercaseBox = document.getElementById('lowercase');
+const numbersBox = document.getElementById('numbers');
+const symbolsBox = document.getElementById('symbols');
+const lengthField = document.getElementById('length');
+const strengthField = document.getElementById('strength');
+const generateBtn = document.getElementById('generate');
+const copyBtn = document.getElementById('copy');
+
 // Pool boolean variables
-let isUppercaseChecked = uppercaseBox.checked; 
-let isLowercaseChecked = lowercaseBox.checked; 
-let isNumbersChecked = numbersBox.checked; 
-let isSymbolsChecked = symbolsBox.checked; 
+// let isUppercaseChecked = uppercaseBox.checked; 
+// let isLowercaseChecked = lowercaseBox.checked; 
+// let isNumbersChecked = numbersBox.checked; 
+// let isSymbolsChecked = symbolsBox.checked; 
+
 // Password pool builder function
-function passwordPool() {
+function buildPasswordPool(hasUpper, hasLower, hasNumbers, hasSymbols) {
     let pool = [];
-    if (isUppercaseChecked) {
+    if (hasUpper) {
         pool = pool.concat(uppercase);
     }
-    if (isLowercaseChecked) {
+    if (hasLower) {
         pool = pool.concat(lowercase);
     }
-    if (isNumbersChecked) {
+    if (hasNumbers) {
         pool = pool.concat(numbers);
     }
-    if (isSymbolsChecked) {
+    if (hasSymbols) {
         pool = pool.concat(symbols);
     }
     return pool;
+}
+// Password generator function
+function generatePassword(length, pool) {
+    let result = '';
+    for (let i = 0; i < length; i++) {
+        const randomIndex = Math.floor(Math.random() * pool.length);
+        result += pool[randomIndex];
+    }
+    return result;
 }
