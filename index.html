@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>PA55G3N.exe</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1>Generate your next password!</h1>
+<p>Generate and verify the strength of your password</p>
+<a>Want something easy to remember?<br>Generate a passphrase instead!</a>
+<fieldset>
+    <legend>Password Generator</legend>
+    <div>
+        <input type="text" id="password" readonly>
+        <button id="generate">Gen</button>
+        <button id="copy" type="button">Copy</button>
+    </div>
+    <div>
+        <label><input type="checkbox" id="uppercase" checked> ABC</label>
+        <label><input type="checkbox" id="lowercase" checked> abc</label>
+        <label><input type="checkbox" id="numbers" checked> 123</label>
+        <label><input type="checkbox" id="symbols"> !@#$</label>
+    </div>
+    <label for="length">Password Length:</label>
+    <input type="number" id="length" min="6" max="32" value="8">
+    <p id="strength"></p>
+</fieldset>
+<footer>
+    <p>Made with security in mind by Rod1n0</p>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
