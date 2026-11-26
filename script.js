@@ -3,6 +3,7 @@ const uppercase = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', '
 const lowercase = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z'];
 const numbers = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
 const symbols = ['!', '@', '#', '$', '%', '^', '&', '*', '(', ')', '-', '=', '+'];
+
 // DOM elements
 const passwordField = document.getElementById('password');
 const uppercaseBox = document.getElementById('uppercase');
@@ -37,6 +38,7 @@ function buildPasswordPool(hasUpper, hasLower, hasNumbers, hasSymbols) {
     }
     return pool;
 }
+
 // Password generator function
 function generatePassword(length, pool) {
     let result = '';
@@ -46,3 +48,4 @@ function generatePassword(length, pool) {
     }
     return result;
 }
+// console.log((generatePassword(8, buildPasswordPool(true, true, true, true))));
