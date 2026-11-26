@@ -10,3 +10,8 @@ let numbersBox = document.getElementById('numbers');
 let symbolsBox = document.getElementById('symbols');
 let lengthField = document.getElementById('length');
 let strengthField = document.getElementById('strength');
+
+let isUppercaseChecked = uppercaseBox.checked; 
+let isLowercaseChecked = lowercaseBox.checked; 
+let isNumbersChecked = numbersBox.checked; 
+let isSymbolsChecked = symbolsBox.checked; 
