@@ -49,3 +49,18 @@ function generatePassword(length, pool) {
     return result;
 }
 // console.log((generatePassword(8, buildPasswordPool(true, true, true, true))));
+function evaluateStrength(length, hasUpper, hasLower, hasNumbers, hasSymbols) {
+    let typesUsed = 0;
+    if (hasUpper) typesUsed++;
+    if (hasLower) typesUsed++;
+    if (hasNumbers) typesUsed++;
+    if (hasSymbols) typesUsed++;
+    if (length >=12 && typesUsed >= 3) {
+        return 'Strong';
+    } else if (length >=8 && typesUsed >= 2) {
+        return 'Medium';
+    } else {
+        return 'Weak';
+    }
+}
+// console.log(evaluateStrength(12, true, true, true, true)); // Strong
