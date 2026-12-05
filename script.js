@@ -64,3 +64,25 @@ function evaluateStrength(length, hasUpper, hasLower, hasNumbers, hasSymbols) {
     }
 }
 // console.log(evaluateStrength(12, true, true, true, true)); // Strong
+generateBtn.onclick = function() {
+    let hasUpper = uppercaseBox.checked;
+    let hasLower = lowercaseBox.checked;
+    let hasNumbers = numbersBox.checked;
+    let hasSymbols = symbolsBox.checked;
+    let length = Number(lengthField.value);
+    if (length < 6 || length > 32) {
+        strengthField.textContent = 'Length must be between 6 and 32.';
+        strengthField.className = '';
+        return;
+    }
+    let pool = buildPasswordPool(hasUpper, hasLower, hasNumbers, hasSymbols);
+    if (pool.length === 0) {
+        strengthField.textContent = 'Select at least one character type.';
+        strengthField.className = '';
+        return;
+    }
+    passwordField.value = generatePassword(length, pool);
+    let strength = evaluateStrength(length, hasUpper, hasLower, hasNumbers, hasSymbols);
+    strengthField.textContent = strength;
+    strengthField.className = strength.toLowerCase()
+}
