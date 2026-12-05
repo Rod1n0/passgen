@@ -149,7 +149,7 @@ label[for="length"] {
 
 #length {
   background-color: var(--bg0-hard);
-  border: 1px solid var(--border);
+  border: 1px solid var(--bg1);
   border-radius: 2px;
   color: var(--fg1);
   color-scheme: dark;

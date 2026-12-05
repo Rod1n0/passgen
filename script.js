@@ -1,10 +1,8 @@
-// Password character pool classes
 const uppercase = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z'];
 const lowercase = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z'];
 const numbers = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
 const symbols = ['!', '@', '#', '$', '%', '^', '&', '*', '(', ')', '-', '=', '+'];
 
-// DOM elements
 const passwordField = document.getElementById('password');
 const uppercaseBox = document.getElementById('uppercase');
 const lowercaseBox = document.getElementById('lowercase');
@@ -15,7 +13,6 @@ const strengthField = document.getElementById('strength');
 const generateBtn = document.getElementById('generate');
 const copyBtn = document.getElementById('copy');
 
-// Password pool builder function
 function buildPasswordPool(hasUpper, hasLower, hasNumbers, hasSymbols) {
     let pool = [];
     if (hasUpper) {
@@ -33,7 +30,6 @@ function buildPasswordPool(hasUpper, hasLower, hasNumbers, hasSymbols) {
     return pool;
 }
 
-// Password generator function
 function generatePassword(length, pool) {
     let result = '';
     for (let i = 0; i < length; i++) {
@@ -44,7 +40,7 @@ function generatePassword(length, pool) {
     }
     return result;
 }
-// console.log((generatePassword(8, buildPasswordPool(true, true, true, true))));
+
 function evaluateStrength(length, hasUpper, hasLower, hasNumbers, hasSymbols) {
     let typesUsed = 0;
     if (hasUpper) typesUsed++;
@@ -59,7 +55,7 @@ function evaluateStrength(length, hasUpper, hasLower, hasNumbers, hasSymbols) {
         return 'Weak';
     }
 }
-// console.log(evaluateStrength(12, true, true, true, true)); // Strong
+
 generateBtn.onclick = function() {
     let hasUpper = uppercaseBox.checked;
     let hasLower = lowercaseBox.checked;
