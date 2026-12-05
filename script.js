@@ -105,3 +105,26 @@ lengthField.addEventListener('keydown', (e) => {
 });
 
 generateBtn.click();
+const cursor = document.querySelector('.cursor');
+
+window.addEventListener('mousemove', (e) => {
+    cursor.style.opacity = '1';
+    cursor.style.left = `${e.clientX}px`;
+    cursor.style.top = `${e.clientY}px`;
+});
+
+document.addEventListener('mouseleave', () => {
+    cursor.style.opacity = '0';
+});
+
+document.addEventListener('mouseover', (e) => {
+    if (e.target.closest('a, button, input, label')) {
+        cursor.classList.add('hovered');
+    }
+});
+
+document.addEventListener('mouseout', (e) => {
+    if (e.target.closest('a, button, input, label')) {
+        cursor.classList.remove('hovered');
+    }
+});
