@@ -162,3 +162,37 @@ label[for="length"] {
 #strength.strong {
   color: var(--strong);
 }
+h1 {
+  font-size: 1.75rem;
+  margin-bottom: 0.4rem;
+  text-align: center;
+}
+
+body > p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+body > a {
+  color: var(--medium);
+  cursor: pointer;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  margin-bottom: 1.5rem;
+  text-align: center;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+body > a:hover {
+  color: var(--accent);
+}
+
+footer {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  margin-top: 2rem;
+  text-align: center;
+}
