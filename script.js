@@ -86,3 +86,14 @@ generateBtn.onclick = function() {
     strengthField.textContent = strength;
     strengthField.className = strength.toLowerCase()
 }
+copyBtn.onclick = function() {
+    if (passwordField.value === '') {
+        alert('No password to copy.');
+        return;
+    }
+    navigator.clipboard.writeText(passwordField.value)
+    copyBtn.textContent = 'Copied!';
+    setTimeout(() => {
+        copyBtn.textContent = 'Copy';
+    }, 1500);
+}
