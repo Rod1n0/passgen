@@ -15,12 +15,6 @@ const strengthField = document.getElementById('strength');
 const generateBtn = document.getElementById('generate');
 const copyBtn = document.getElementById('copy');
 
-// Pool boolean variables
-// let isUppercaseChecked = uppercaseBox.checked; 
-// let isLowercaseChecked = lowercaseBox.checked; 
-// let isNumbersChecked = numbersBox.checked; 
-// let isSymbolsChecked = symbolsBox.checked; 
-
 // Password pool builder function
 function buildPasswordPool(hasUpper, hasLower, hasNumbers, hasSymbols) {
     let pool = [];
