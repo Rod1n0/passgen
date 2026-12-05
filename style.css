@@ -1,16 +1,19 @@
 :root {
-  --bg-page: #1d2021;
-  --bg-card: #282828;
-  --bg-input: #32302f;
-  --border: #504945;
-  --text-main: #ebdbb2;
-  --text-muted: #a89984;
-  --accent: #b8bb26;
-  --accent-hover: #98971a;
-  --weak: #fb4934;
-  --medium: #fabd2f;
-  --strong: #b8bb26;
+  --bg0-hard: #1d2021;
+  --bg0: #282828;
+  --bg1: #3c3836;
+  --bg2: #504945;
+  --fg1: #ebdbb2;
+  --fg4: #a89984;
+  --gray: #928374;
+  --red: #fb4934;
+  --green: #b8bb26;
+  --green-dim: #98971a;
+  --yellow: #fabd2f;
+  --aqua: #8ec07c;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
+
 * {
   box-sizing: border-box;
   margin: 0;
@@ -18,9 +21,9 @@
 }
 
 body {
-  background-color: var(--bg-page);
-  color: var(--text-main);
-  font-family: system-ui, -apple-system, sans-serif;
+  background-color: var(--bg0-hard);
+  color: var(--fg1);
+  font-family: var(--font-mono);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -28,22 +31,37 @@ body {
   min-height: 100vh;
   padding: 1.5rem;
 }
+
+h1 {
+  font-size: 1.45rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+h1::before {
+  content: "$ ";
+  color: var(--green);
+}
+
 fieldset {
-  background-color: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 1.75rem;
+  background-color: var(--bg0);
+  border: 1px solid var(--bg1);
+  border-radius: 2px;
+  padding: 1.5rem;
   width: 100%;
-  max-width: 460px;
+  max-width: 480px;
 }
 
 legend {
-  color: var(--accent);
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.95rem;
-  font-weight: 700;
-  padding: 0 0.6rem;
+  color: var(--aqua);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: 0 0.5rem;
 }
+
 fieldset > div:first-of-type {
   display: flex;
   gap: 0.5rem;
@@ -53,59 +71,58 @@ fieldset > div:first-of-type {
 #password {
   flex: 1;
   min-width: 0;
-  background-color: var(--bg-input);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  color: var(--medium);
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 1rem;
-  padding: 0.65rem 0.8rem;
+  background-color: var(--bg0-hard);
+  border: 1px solid var(--bg1);
+  border-radius: 2px;
+  color: var(--yellow);
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  padding: 0.6rem 0.75rem;
   outline: none;
+  user-select: all;
 }
 
 #password:focus {
-  border-color: var(--accent);
+  border-color: var(--bg2);
 }
 
 #generate,
 #copy {
-  border: none;
-  border-radius: 6px;
+  border-radius: 2px;
   cursor: pointer;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.9rem;
-  font-weight: 700;
-  padding: 0.65rem 1rem;
-  transition: background-color 0.15s ease, transform 0.1s ease;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.6rem 0.9rem;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 
 #generate {
-  background-color: var(--accent);
-  color: var(--bg-page);
+  background-color: var(--green);
+  border: 1px solid var(--green);
+  color: var(--bg0-hard);
 }
 
 #generate:hover {
-  background-color: var(--accent-hover);
+  background-color: var(--green-dim);
+  border-color: var(--green-dim);
 }
 
 #copy {
-  background-color: var(--bg-input);
-  border: 1px solid var(--border);
-  color: var(--text-main);
+  background-color: var(--bg0-hard);
+  border: 1px solid var(--bg1);
+  color: var(--fg1);
 }
 
 #copy:hover {
-  border-color: var(--text-muted);
+  border-color: var(--bg2);
+  color: var(--green);
 }
 
-#generate:active,
-#copy:active {
-  transform: scale(0.97);
-}
 fieldset > div:nth-of-type(2) {
   display: flex;
   flex-wrap: wrap;
-  gap: 1rem;
+  gap: 1.15rem;
   margin-bottom: 1.25rem;
 }
 
@@ -113,86 +130,85 @@ fieldset > div:nth-of-type(2) label {
   display: flex;
   align-items: center;
   gap: 0.4rem;
+  color: var(--fg1);
   cursor: pointer;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   user-select: none;
 }
 
 input[type="checkbox"] {
-  accent-color: var(--accent);
+  accent-color: var(--green);
   cursor: pointer;
-  width: 1rem;
-  height: 1rem;
+  width: 0.95rem;
+  height: 0.95rem;
 }
 
 label[for="length"] {
-  color: var(--text-muted);
-  font-size: 0.9rem;
+  color: var(--fg4);
+  font-size: 0.85rem;
   margin-right: 0.5rem;
 }
 
 #length {
-  background-color: var(--bg-input);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  color: var(--text-main);
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.95rem;
-  padding: 0.35rem 0.5rem;
-  width: 68px;
-}
-#strength {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  background-color: var(--bg0-hard);
+  border: 1px solid var(--bg1);
+  border-radius: 2px;
+  color: var(--fg1);
+  font-family: var(--font-mono);
   font-size: 0.9rem;
-  font-weight: 700;
+  padding: 0.3rem 0.45rem;
+  width: 64px;
+  outline: none;
+}
+
+#length:focus {
+  border-color: var(--bg2);
+}
+
+#strength {
+  font-size: 0.85rem;
+  font-weight: 600;
   margin-top: 1.25rem;
-  min-height: 1.35rem;
-  color: var(--text-muted);
+  min-height: 1.3rem;
+  color: var(--gray);
+}
+
+#strength::before {
+  content: "> ";
+  color: var(--gray);
+}
+
+#strength:empty::before {
+  content: "";
 }
 
 #strength.weak {
-  color: var(--weak);
+  color: var(--red);
 }
 
 #strength.medium {
-  color: var(--medium);
+  color: var(--yellow);
 }
 
 #strength.strong {
-  color: var(--strong);
-}
-h1 {
-  font-size: 1.75rem;
-  margin-bottom: 0.4rem;
-  text-align: center;
-}
-
-body > p {
-  color: var(--text-muted);
-  font-size: 0.95rem;
-  margin-bottom: 1rem;
-  text-align: center;
-}
-
-body > a {
-  color: var(--medium);
-  cursor: pointer;
-  font-size: 0.9rem;
-  line-height: 1.4;
-  margin-bottom: 1.5rem;
-  text-align: center;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-body > a:hover {
-  color: var(--accent);
+  color: var(--green);
 }
 
 footer {
-  color: var(--text-muted);
-  font-size: 0.85rem;
-  margin-top: 2rem;
+  color: var(--gray);
+  font-size: 0.8rem;
+  margin-top: 1.75rem;
   text-align: center;
+}
+
+footer a {
+  color: var(--fg4);
+  text-decoration: none;
+  border-bottom: 1px dashed var(--bg2);
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+footer a:hover {
+  color: var(--green);
+  border-bottom-color: var(--green);
 }

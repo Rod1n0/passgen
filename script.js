@@ -37,7 +37,9 @@ function buildPasswordPool(hasUpper, hasLower, hasNumbers, hasSymbols) {
 function generatePassword(length, pool) {
     let result = '';
     for (let i = 0; i < length; i++) {
-        const randomIndex = Math.floor(Math.random() * pool.length);
+        const randomBuffer = new Uint32Array(1);
+        crypto.getRandomValues(randomBuffer);
+        const randomIndex = randomBuffer[0] % pool.length;
         result += pool[randomIndex];
     }
     return result;
@@ -88,12 +90,18 @@ generateBtn.onclick = function() {
 }
 copyBtn.onclick = function() {
     if (passwordField.value === '') {
-        alert('No password to copy.');
+        strengthField.textContent = 'Nothing to copy.';
+        strengthField.className = 'weak';
         return;
     }
-    navigator.clipboard.writeText(passwordField.value)
+    navigator.clipboard.writeText(passwordField.value);
     copyBtn.textContent = 'Copied!';
     setTimeout(() => {
         copyBtn.textContent = 'Copy';
     }, 1500);
 }
+lengthField.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') generateBtn.click();
+});
+
+generateBtn.click();
